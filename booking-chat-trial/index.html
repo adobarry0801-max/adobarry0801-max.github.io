@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>エアコンクリーニングのご予約｜アドバリー</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0;}
+body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; background: #dff2f7; color: #222;}
+.wrap { max-width: 520px; margin: 0 auto; background: #fff; min-height: 100vh; box-shadow: 0 0 16px rgba(0,0,0,.08);}
+.testband { background: #fff3b0; color: #6b5900; font-size: 13px; padding: 10px 16px; line-height: 1.6;}
+.headbar { position: sticky; top: 0; z-index: 10; background: #123a5c; color: #fff; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;}
+.headbar.shop { font-weight: bold; font-size: 16px;}
+.headbar.est { color: #ffb340; font-weight: bold; font-size: 15px;}
+.chat { padding: 20px 16px 8px;}
+.msg { display: flex; gap: 10px; margin-bottom: 14px; align-items: flex-start;}
+.avatar { width: 44px; height: 44px; border-radius: 50%; background: #2e9e6b; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 18px; flex-shrink: 0;}
+.bubble { background: #eef6fb; border-radius: 14px; padding: 12px 14px; font-size: 15px; line-height: 1.7; max-width: 85%;}
+.typing { letter-spacing: 3px; color: #888;}
+.choices { display: flex; gap: 10px; margin: 4px 0 18px 54px;}
+.choices button { flex: 1; padding: 13px; font-size: 16px; border-radius: 12px; border: 2px solid #2e9e6b; background: #fff; color: #1d7a4f; font-weight: bold; cursor: pointer;}
+.choices button.yes { background: #2e9e6b; color: #fff;}
+.form { display: none; padding: 8px 16px 40px;}
+.form.open { display: block;}
+.sec { font-size: 17px; font-weight: bold; margin: 26px 0 12px; padding-left: 10px; border-left: 5px solid #2e9e6b;}
+.row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #eee;}
+.row.label { font-size: 15px; line-height: 1.5;}
+.row.price { font-size: 13px; color: #666;}
+.stepper { display: flex; align-items: center; gap: 10px;}
+.stepper button { width: 38px; height: 38px; border-radius: 50%; border: 2px solid #2e9e6b; background: #fff; color: #1d7a4f; font-size: 20px; font-weight: bold; cursor: pointer;}
+.stepper.num { font-size: 18px; font-weight: bold; min-width: 24px; text-align: center;}
+.total { background: #123a5c; color: #fff; border-radius: 14px; padding: 16px; margin-top: 18px;}
+.total.amount { font-size: 24px; font-weight: bold; color: #ffb340;}
+.total.time { font-size: 13px; margin-top: 6px; line-height: 1.6;}
+label.field { display: block; margin-top: 16px; font-size: 14px; font-weight: bold;}
+.req { color: #d33; font-size: 12px; margin-left: 6px;}
+.opt { color: #999; font-size: 12px; margin-left: 6px;}
+input[type="text"], input[type="tel"], input[type="email"], input[type="date"], textarea, select { width: 100%; padding: 13px; font-size: 16px; border: 1.5px solid #ccc; border-radius: 12px; margin-top: 6px;}
+.radios { display: flex; flex-direction: column; gap: 8px; margin-top: 8px;}
+.radios label { display: flex; gap: 10px; align-items: center; background: #f7f7f7; border-radius: 12px; padding: 13px; font-size: 15px;}
+.submit { width: 100%; margin-top: 28px; padding: 18px; font-size: 18px; font-weight: bold; color: #fff; background: #2e9e6b; border: none; border-radius: 14px; cursor: pointer;}
+.note { font-size: 13px; color: #666; line-height: 1.7; margin-top: 12px;}
+.footer { text-align: center; font-size: 13px; color: #666; padding: 24px 16px 36px; line-height: 1.8;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="testband">テスト用のページです。送信しても保存されません（画面で確かめるだけ）。本番の予約台帳には入りません。</div>
+<div class="headbar">
+<div class="shop">アドバリー</div>
+<div class="est">概算 <span class="est-amount">¥7,500</span> 税込</div>
+</div>
+
+<div class="chat">
+<div class="msg">
+<div class="avatar">ア</div>
+<div class="bubble">ご覧いただきありがとうございます。<br>エアコンクリーニングのご予約でよろしいですか？</div>
+</div>
+<div class="choices" id="choices1">
+<button class="yes" onclick="answerYes()">はい</button>
+<button onclick="answerNo()">いいえ</button>
+</div>
+<div class="msg" id="typingmsg" style="display:none">
+<div class="avatar">ア</div>
+<div class="bubble typing">・・・</div>
+</div>
+<div class="msg" id="msg2" style="display:none">
+<div class="avatar">ア</div>
+<div class="bubble">ありがとうございます。台数とオプションを選ぶと概算が出ます。下のフォームへのご入力をお願いできますでしょうか？</div>
+</div>
+<div class="msg" id="msgNo" style="display:none">
+<div class="avatar">ア</div>
+<div class="bubble">承知しました。エアコン以外のお掃除（浴室・レンジフード・キッチン・トイレなど）も対応しています。お気軽にお電話ください。☎ 090-5129-5644</div>
+</div>
+</div>
+
+<form class="form" id="form" onsubmit="return testSubmit(event)">
+<div class="sec">1. 台数とオプションを選ぶ</div>
+
+<div class="row">
+<div><div class="label">エアコン（通常タイプ）</div><div class="price">7,500円/台（2台目以降7,000円）</div></div>
+<div class="stepper"><button type="button" onclick="step('normal',-1)">−</button><div class="num" id="num-normal">1</div><button type="button" onclick="step('normal',1)">＋</button></div>
+</div>
+<div class="row">
+<div><div class="label">エアコン（お掃除機能付き）</div><div class="price">14,000円/台</div></div>
+<div class="stepper"><button type="button" onclick="step('auto',-1)">−</button><div class="num" id="num-auto">0</div><button type="button" onclick="step('auto',1)">＋</button></div>
+</div>
+<div class="row">
+<div><div class="label">まるごと3点セット</div><div class="price">＋7,000円/台（室外機＋防カビ抗菌＋ドレンホース）</div></div>
+<div class="stepper"><button type="button" onclick="step('set3',-1)">−</button><div class="num" id="num-set3">0</div><button type="button" onclick="step('set3',1)">＋</button></div>
+</div>
+<div class="row">
+<div><div class="label">おまとめセット</div><div class="price">＋5,000円/台（室外機＋防カビ抗菌）</div></div>
+<div class="stepper"><button type="button" onclick="step('set2',-1)">−</button><div class="num" id="num-set2">0</div><button type="button" onclick="step('set2',1)">＋</button></div>
+</div>
+<div class="row">
+<div><div class="label">室外機クリーニング</div><div class="price">＋5,000円/台</div></div>
+<div class="stepper"><button type="button" onclick="step('outdoor',-1)">−</button><div class="num" id="num-outdoor">0</div><button type="button" onclick="step('outdoor',1)">＋</button></div>
+</div>
+<div class="row">
+<div><div class="label">防カビ・抗菌コート</div><div class="price">＋3,000円/台</div></div>
+<div class="stepper"><button type="button" onclick="step('coat',-1)">−</button><div class="num" id="num-coat">0</div><button type="button" onclick="step('coat',1)">＋</button></div>
+</div>
+<div class="row">
+<div><div class="label">ドレンホース洗浄</div><div class="price">＋2,500円/台</div></div>
+<div class="stepper"><button type="button" onclick="step('drain',-1)">−</button><div class="num" id="num-drain">0</div><button type="button" onclick="step('drain',1)">＋</button></div>
+</div>
+
+<div class="total">
+<div>概算金額 <span class="amount" id="total-amount">¥7,500</span>（税込・駐車場代別）</div>
+<div class="time" id="total-time">作業時間の目安：1時間〜1時間30分（スタッフ1名で伺う目安です）</div>
+</div>
+
+<div class="sec">2. ご希望の日時</div>
+<label class="field">第1希望日<span class="req">必須</span>
+<input type="date" id="date1">
+</label>
+<label class="field">時間帯<span class="req">必須</span></label>
+<div class="radios">
+<label><input type="radio" name="time" value="8-9"> 8:00〜9:00に訪問</label>
+<label><input type="radio" name="time" value="12-14"> 12:00〜14:00に訪問</label>
+<label><input type="radio" name="time" value="15-18"> 15:00〜18:00に訪問</label>
+</div>
+<p class="note">作業日は担当者よりご連絡のうえ確定します。ご希望日での対応が難しい場合は、別の日程をご相談いたします。</p>
+
+<div class="sec">3. お名前とご連絡先</div>
+<label class="field">お名前<span class="req">必須</span>
+<input type="text" placeholder="例：山田 太郎">
+</label>
+<label class="field">電話番号<span class="req">必須</span>
+<input type="tel" placeholder="例：090-1234-5678">
+</label>
+<label class="field">メールアドレス<span class="req">必須</span>
+<input type="email" placeholder="例：taro@example.com">
+</label>
+<label class="field">ご住所<span class="req">必須</span>
+<input type="text" placeholder="例：姫路市○○ 1-2-3 ○○マンション101号室">
+</label>
+<label class="field">お支払い方法<span class="req">必須</span></label>
+<div class="radios">
+<label><input type="radio" name="pay" value="cash"> 作業当日にお支払い（現金）</label>
+<label><input type="radio" name="pay" value="paypay"> 作業当日にお支払い（PayPay）</label>
+<label><input type="radio" name="pay" value="card"> クレジットカード</label>
+</div>
+<label class="field">ご要望・備考<span class="opt">任意</span>
+<textarea rows="3" placeholder="設置場所、症状、10年以上の機種かどうかなど"></textarea>
+</label>
+
+<button class="submit" type="submit">この内容で予約する</button>
+<p class="note">※これはテストページです。送信しても予約は入りません。</p>
+</form>
+
+<div class="footer">
+エアコンクリーニング専門店 アドバリー<br>
+☎ 090-5129-5644（8:00〜18:00）
+</div>
+</div>
+
+<script>
+var counts = { normal: 1, auto: 0, set3: 0, set2: 0, outdoor: 0, coat: 0, drain: 0};
+function step(key, delta) {
+counts[key] = Math.max(0, Math.min(10, counts[key] + delta));
+document.getElementById('num-' + key).textContent = counts[key];
+calc();
+}
+function calc() {
+var total = 0;
+if (counts.normal > 0) total += 7500 + (counts.normal - 1) * 7000;
+total += counts.auto * 14000;
+total += counts.set3 * 7000;
+total += counts.set2 * 5000;
+total += counts.outdoor * 5000;
+total += counts.coat * 3000;
+total += counts.drain * 2500;
+var text = '¥' + total.toLocaleString();
+document.getElementById('total-amount').textContent = text;
+document.querySelector('.est-amount').textContent = text;
+var low = counts.normal * 60 + counts.auto * 90;
+var high = counts.normal * 90 + counts.auto * 120;
+function fmt(m) {
+if (m === 0) return '0分';
+var h = Math.floor(m / 60), r = m % 60;
+return (h > 0? h + '時間': '') + (r > 0? r + '分': '');
+}
+document.getElementById('total-time').textContent =
+'作業時間の目安：' + fmt(low) + '〜' + fmt(high) + '（スタッフ1名で伺う目安です）';
+}
+function answerYes() {
+document.getElementById('choices1').style.display = 'none';
+document.getElementById('typingmsg').style.display = 'flex';
+setTimeout(function () {
+document.getElementById('typingmsg').style.display = 'none';
+document.getElementById('msg2').style.display = 'flex';
+document.getElementById('form').classList.add('open');
+document.getElementById('form').scrollIntoView({ behavior: 'smooth'});
+}, 900);
+}
+function answerNo() {
+document.getElementById('choices1').style.display = 'none';
+document.getElementById('msgNo').style.display = 'flex';
+}
+function testSubmit(e) {
+e.preventDefault();
+alert('テストページのため、送信はされません。');
+return false;
+}
+calc();
+</script>
+</body>
+</html>
