@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>かんたんWeb予約｜エアコンクリーニング専門店 アドバリー</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;background:#e8eef4;color:#1c2b3a;line-height:1.6}
+.header{position:fixed;top:0;left:0;right:0;z-index:50;background:#123a63;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.header-shop{font-weight:800;font-size:15px}
+.header-hours{font-size:12px;text-align:right;white-space:nowrap}
+.wrap{max-width:600px;margin:0 auto;padding:76px 12px 110px}
+.hero{background:#123a63;color:#fff;border-radius:16px;padding:22px 18px;text-align:center}
+.hero-title{font-size:30px;font-weight:900;margin:0}
+.hero-sub{margin:6px 0 14px;font-size:15px}
+.band-orange{background:#f07818;color:#fff;font-weight:800;border-radius:10px;padding:10px;margin:8px 0;font-size:17px}
+.band-yellow{background:#ffd83d;color:#5a4300;font-weight:800;border-radius:10px;padding:10px;margin:8px 0}
+.hero-note{font-size:13px;margin:10px 0 0}
+.card{background:#fff;border-radius:16px;padding:18px 16px;margin-top:16px;box-shadow:0 2px 10px rgba(18,58,99,.08)}
+.chat-row{display:flex;margin:10px 0}
+.chat-row-user{justify-content:flex-end}
+.bubble{max-width:82%;padding:12px 14px;border-radius:16px;font-size:15px}
+.bubble-shop{background:#fff;border:1px solid #d5e0ea;border-bottom-left-radius:4px}
+.bubble-user{background:#2f7fd0;color:#fff;border-bottom-right-radius:4px}
+.chat-actions{display:flex;gap:10px;margin:12px 0 4px 8px;flex-wrap:wrap}
+.btn{border:0;border-radius:999px;padding:11px 22px;font-size:15px;font-weight:800;cursor:pointer;background:#f07818;color:#fff}
+.btn-sub{background:#fff;color:#123a63;border:2px solid #123a63}
+.btn:disabled{opacity:.45;cursor:default}
+.typing{font-size:18px;letter-spacing:2px;color:#7a8b9a}
+.menu-list-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #e3ebf2}
+.menu-list-name{font-weight:700}
+.menu-list-price{color:#f07818;font-weight:800;white-space:nowrap}
+.menu-list-note{font-size:13px;color:#5a6b7a;padding:8px 0}
+.reserve-btn{border:0;border-radius:999px;background:#f07818;color:#fff;font-weight:800;padding:8px 14px;cursor:pointer;white-space:nowrap}
+.reserve-btn:disabled{opacity:.45;cursor:default}
+.hidden{display:none}
+.form-title{font-size:24px;font-weight:900;margin:0 0 6px;color:#123a63}
+.form-desc{margin:0 0 8px;font-size:14px;color:#43586b}
+.section-title{background:#123a63;color:#fff;font-weight:800;border-radius:10px;padding:10px 14px;margin:20px 0 10px;font-size:16px}
+.cat-title{font-weight:900;color:#123a63;margin:16px 0 4px;font-size:15px}
+.stepper-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #e3ebf2}
+.stepper-name{font-weight:700;font-size:15px}
+.stepper-price{color:#f07818;font-weight:800;font-size:14px}
+.stepper{display:flex;align-items:center;gap:10px}
+.step-btn{width:40px;height:40px;border-radius:50%;border:2px solid #123a63;background:#fff;color:#123a63;font-size:20px;font-weight:900;cursor:pointer;line-height:1}
+.step-btn-plus{background:#f07818;border-color:#f07818;color:#fff}
+.step-btn:disabled{opacity:.3;cursor:default}
+.step-count{min-width:52px;text-align:center;font-weight:900;font-size:17px}
+.discount-row{display:flex;justify-content:space-between;padding:8px 0;font-size:14px;color:#c2570a;font-weight:700}
+.total-box{background:#fff7e0;border:2px solid #ffd83d;border-radius:12px;padding:14px;text-align:center;margin-top:12px}
+.total-label{font-size:13px;font-weight:700}
+.total-amount{font-size:30px;font-weight:900;color:#123a63}
+.total-note{font-size:12px;color:#5a6b7a;text-align:left;margin-top:10px}
+.details-box{border:1px solid #d5e0ea;border-radius:12px;padding:12px 14px;margin-top:14px;background:#f6f9fc}
+.details-summary{font-weight:800;cursor:pointer;color:#123a63}
+.field{margin:16px 0}
+.field-label{font-weight:800;font-size:15px;margin-bottom:6px;display:block}
+.badge-req{background:#d92d20;color:#fff;font-size:11px;font-weight:800;border-radius:6px;padding:2px 7px;margin-left:8px;vertical-align:2px}
+.tag-opt{background:#e3ebf2;color:#5a6b7a;font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px;margin-left:8px;vertical-align:2px}
+.input{width:100%;border:1.5px solid #b9c9d8;border-radius:10px;padding:12px;font-size:16px;background:#fff;color:#1c2b3a}
+.textarea{width:100%;border:1.5px solid #b9c9d8;border-radius:10px;padding:12px;font-size:16px;min-height:96px;font-family:inherit}
+.select{width:100%;border:1.5px solid #b9c9d8;border-radius:10px;padding:12px;font-size:16px;background:#fff}
+.pill-group{display:flex;flex-wrap:wrap;gap:8px}
+.pill-input{position:absolute;opacity:0;pointer-events:none}
+.pill-label{display:inline-block;border:1.5px solid #b9c9d8;border-radius:999px;padding:9px 16px;cursor:pointer;font-size:14px;background:#fff}
+.pill-input:checked+.pill-label{background:#123a63;color:#fff;border-color:#123a63;font-weight:800}
+.pref-box{border:1px solid #e3ebf2;border-radius:12px;padding:12px;margin:12px 0;background:#fbfdff}
+.pref-title{font-weight:900;color:#123a63;margin-bottom:8px}
+.check-row{display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:14px}
+.check-input{width:22px;height:22px;margin-top:2px;flex:none}
+.error-box{background:#fdecea;border:1.5px solid #d92d20;color:#a11a10;border-radius:12px;padding:12px 14px;margin:16px 0;font-size:14px;font-weight:700}
+.submit-btn{width:100%;border:0;border-radius:14px;background:#f07818;color:#fff;font-size:19px;font-weight:900;padding:17px;cursor:pointer;margin-top:18px;box-shadow:0 4px 12px rgba(240,120,24,.35)}
+.privacy-note{font-size:12px;color:#5a6b7a;margin-top:10px}
+.footer{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#0d2c4c;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px}
+.footer-total{font-size:14px;font-weight:700}
+.footer-amount{color:#ffd83d;font-size:22px;font-weight:900}
+.footer-btn{border:0;border-radius:999px;background:#f07818;color:#fff;font-weight:900;padding:11px 20px;cursor:pointer;font-size:15px;white-space:nowrap}
+.summary-row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid #e3ebf2;font-size:14px}
+.summary-key{font-weight:800;color:#123a63;white-space:nowrap}
+.summary-val{text-align:right;word-break:break-all}
+.done-title{font-size:22px;font-weight:900;color:#123a63;margin:0 0 8px}
+@media (max-width:480px){.header-shop{font-size:13px}.header-hours{font-size:11px}.hero-title{font-size:26px}.step-count{min-width:44px}}
+</style>
+</head>
+<body>
+<header class="header">
+<div class="header-shop">エアコンクリーニング専門店 アドバリー</div>
+<div class="header-hours">受付時間 8:00〜18:00・定休日なし</div>
+</header>
+<main class="wrap">
+<section class="hero">
+<h1 class="hero-title">かんたんWeb予約</h1>
+<p class="hero-sub">ボタンを押すだけ・料金がその場で分かる</p>
+<div class="band-orange">Web予約限定 1台ごとに500円引き</div>
+<div class="band-yellow">年内・1月のご予約受付中（年内は枠に限りあり）</div>
+<p class="hero-note">出張費0円／汚れによる追加料金は基本なし</p>
+</section>
+<section class="card" id="chatCard">
+<div id="chatLog"></div>
+<div class="chat-actions" id="chatActions"></div>
+<div id="menuListBox"></div>
+</section>
+<section class="card hidden" id="formCard">
+<h2 class="form-title">ご予約フォーム</h2>
+<p class="form-desc">メニューの数を選ぶと概算が出ます。送信後、担当者からご連絡して日程を確定します。</p>
+<div class="section-title">1. メニューと台数を選ぶ</div>
+<div id="menuForm"></div>
+<div id="discountBox"></div>
+<div class="total-box" id="totalBox">
+<div class="total-label">概算金額（税込）</div>
+<div class="total-amount" id="totalAmount">0円</div>
+<div class="total-note">出張費は無料です。駐車場代がかかる場合はお客様のご負担となります。汚れの程度による追加料金は基本ありません。「〜」のメニューは最低料金で計算した概算です。</div>
+</div>
+<details class="details-box">
+<summary class="details-summary">対応できないエアコン（タップで開く）</summary>
+<p>メーカー・年式・型番によっては、分解クリーニングに対応できない場合があります。ご心配な方は、下の「メーカー名・型番」欄にメーカー名と型番をご記入ください。担当者が事前に確認してご連絡します。</p>
+</details>
+<div class="section-title">2. ご予約情報を入力する</div>
+<form id="reserveForm" novalidate>
+<div id="formFields"></div>
+<div class="error-box hidden" id="errorBox"></div>
+<button type="submit" class="submit-btn">この内容で申し込む</button>
+<p class="privacy-note">ご入力いただいた個人情報は、ご予約の受付・日程調整・作業のご連絡のために利用し、それ以外の目的には使用しません。</p>
+</form>
+</section>
+<section class="card hidden" id="doneCard">
+<h2 class="done-title">お申し込みを受け付けました</h2>
+<p>ありがとうございます。担当者からご連絡して日程を確定します。以下が受付内容です。</p>
+<div id="doneSummary"></div>
+</section>
+</main>
+<footer class="footer hidden" id="footerBar">
+<div class="footer-total">いまの合計（税込）<span class="footer-amount" id="footerAmount">0円</span></div>
+<button type="button" class="footer-btn" id="footerBtn">内訳を見る</button>
+</footer>
+<script>
+"use strict";
+const SUBMIT_ENDPOINT = "";
+const MENUS = [
+ {cat:"エアコン", items:[
+  {id:"acNormal", name:"エアコン 通常タイプ", price:7500, priceLabel:"7,500円（2台目以降7,000円）", main:true},
+  {id:"acAuto", name:"エアコン お掃除機能付き", price:14000, priceLabel:"14,000円", main:true}
+ ]},
+ {cat:"水回り", items:[
+  {id:"hood", name:"レンジフード", price:13800, priceLabel:"13,800円〜", main:true, approx:true},
+  {id:"kitchen", name:"キッチン", price:16800, priceLabel:"16,800円〜", main:true, approx:true},
+  {id:"bath", name:"浴室クリーニング", price:16800, priceLabel:"16,800円〜", main:true, approx:true},
+  {id:"furogama", name:"風呂釜洗浄", price:18000, priceLabel:"18,000円", main:true},
+  {id:"toilet", name:"トイレ", price:8000, priceLabel:"8,000円", main:true},
+  {id:"senmen", name:"洗面台", price:8000, priceLabel:"8,000円", main:true}
+ ]},
+ {cat:"エアコンオプション", items:[
+  {id:"outdoor", name:"室外機清掃", price:5000, priceLabel:"+5,000円", option:true},
+  {id:"coat", name:"防カビ・抗菌コート", price:3000, priceLabel:"+3,000円", option:true},
+  {id:"drain", name:"ドレンホース洗浄", price:2500, priceLabel:"+2,500円", option:true},
+  {id:"high", name:"高所作業（床から2.3m以上）", price:3000, priceLabel:"+3,000円", option:true}
+ ]}
+];
+const ALL_ITEMS = [];
+MENUS.forEach(function(g){ g.items.forEach(function(it){ ALL_ITEMS.push(it); }); });
+const counts = {};
+ALL_ITEMS.forEach(function(it){ counts[it.id] = 0; });
+function yen(n){ return n.toLocaleString("ja-JP") + "円"; }
+function acTotal(){ return counts.acNormal + counts.acAuto; }
+function mainTotal(){
+ let t = 0;
+ ALL_ITEMS.forEach(function(it){ if(it.main){ t += counts[it.id]; } });
+ return t;
+}
+function calc(){
+ let subtotal = 0;
+ if(counts.acNormal > 0){ subtotal += 7500 + (counts.acNormal - 1) * 7000; }
+ subtotal += counts.acAuto * 14000;
+ ALL_ITEMS.forEach(function(it){
+  if(it.id !== "acNormal" && it.id !== "acAuto"){ subtotal += counts[it.id] * it.price; }
+ });
+ const webDiscount = mainTotal() * 500;
+ const triple = Math.min(counts.outdoor, counts.coat, counts.drain);
+ const pair = Math.min(counts.outdoor - triple, counts.coat - triple);
+ const setDiscount = triple * 3500 + pair * 3000;
+ let approx = false;
+ ALL_ITEMS.forEach(function(it){ if(it.approx && counts[it.id] > 0){ approx = true; } });
+ const total = Math.max(0, subtotal - webDiscount - setDiscount);
+ return {subtotal:subtotal, webDiscount:webDiscount, setDiscount:setDiscount, triple:triple, pair:pair, total:total, approx:approx};
+}
+function clampOptions(){
+ const cap = acTotal();
+ ALL_ITEMS.forEach(function(it){
+  if(it.option && counts[it.id] > cap){ counts[it.id] = cap; }
+ });
+}
+const chatLog = document.getElementById("chatLog");
+const chatActions = document.getElementById("chatActions");
+const menuListBox = document.getElementById("menuListBox");
+function addBubble(text, who){
+ const row = document.createElement("div");
+ row.className = "chat-row" + (who === "user" ? " chat-row-user" : "");
+ const b = document.createElement("div");
+ b.className = "bubble " + (who === "user" ? "bubble-user" : "bubble-shop");
+ b.textContent = text;
+ row.appendChild(b);
+ chatLog.appendChild(row);
+ return row;
+}
+function addButton(label, cls, handler){
+ const btn = document.createElement("button");
+ btn.type = "button";
+ btn.className = "btn" + (cls ? " " + cls : "");
+ btn.textContent = label;
+ btn.addEventListener("click", function(){ handler(btn); });
+ chatActions.appendChild(btn);
+ return btn;
+}
+function shopReply(text, after){
+ const row = addBubble("…", "shop");
+ row.firstChild.classList.add("typing");
+ setTimeout(function(){
+  row.firstChild.classList.remove("typing");
+  row.firstChild.textContent = text;
+  if(after){ after(); }
+ }, 700);
+}
+function startChat(){
+ addBubble("ご覧いただきありがとうございます。クリーニングのご予約でよろしいですか？", "shop");
+ const yes = addButton("はい", "", function(){
+  yes.disabled = true; no.disabled = true;
+  addBubble("はい", "user");
+  shopReply("ありがとうございます！下のフォームで、メニューと台数を選ぶだけで料金が分かります。お名前などの入力はそのあとでOKです。", function(){
+   addButton("予約フォームへ進む", "", function(btn){
+    btn.disabled = true;
+    showForm(null);
+   });
+  });
+ });
+ const no = addButton("いいえ", "btn-sub", function(){
+  yes.disabled = true; no.disabled = true;
+  addBubble("いいえ", "user");
+  shopReply("ごゆっくりメニューをご覧ください。「これを予約」を押すと、そのままご予約フォームに進めます。", function(){
+   showMenuList();
+  });
+ });
+}
+function showMenuList(){
+ const reserveBtns = [];
+ MENUS.forEach(function(g){
+  const h = document.createElement("div");
+  h.className = "cat-title";
+  h.textContent = g.cat;
+  menuListBox.appendChild(h);
+  g.items.forEach(function(it){
+   const row = document.createElement("div");
+   row.className = "menu-list-item";
+   const left = document.createElement("div");
+   const nm = document.createElement("div");
+   nm.className = "menu-list-name";
+   nm.textContent = it.name;
+   const pr = document.createElement("div");
+   pr.className = "menu-list-price";
+   pr.textContent = it.priceLabel;
+   left.appendChild(nm); left.appendChild(pr);
+   row.appendChild(left);
+   if(it.main){
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "reserve-btn";
+    btn.textContent = "これを予約";
+    btn.addEventListener("click", function(){
+     reserveBtns.forEach(function(b){ b.disabled = true; });
+     showForm(it.id);
+    });
+    reserveBtns.push(btn);
+    row.appendChild(btn);
+   }
+   menuListBox.appendChild(row);
+  });
+  if(g.cat === "エアコンオプション"){
+   const note = document.createElement("div");
+   note.className = "menu-list-note";
+   note.textContent = "オプションはエアコン本体とあわせて、予約フォームで選べます。";
+   menuListBox.appendChild(note);
+  }
+ });
+}
+const formCard = document.getElementById("formCard");
+const footerBar = document.getElementById("footerBar");
+const menuForm = document.getElementById("menuForm");
+const stepEls = {};
+function buildMenuForm(){
+ MENUS.forEach(function(g){
+  const h = document.createElement("div");
+  h.className = "cat-title";
+  h.textContent = g.cat;
+  menuForm.appendChild(h);
+  g.items.forEach(function(it){
+   const row = document.createElement("div");
+   row.className = "stepper-row";
+   const left = document.createElement("div");
+   const nm = document.createElement("div");
+   nm.className = "stepper-name";
+   nm.textContent = it.name;
+   const pr = document.createElement("div");
+   pr.className = "stepper-price";
+   pr.textContent = it.priceLabel;
+   left.appendChild(nm); left.appendChild(pr);
+   const st = document.createElement("div");
+   st.className = "stepper";
+   const minus = document.createElement("button");
+   minus.type = "button"; minus.className = "step-btn"; minus.textContent = "−";
+   const cnt = document.createElement("div");
+   cnt.className = "step-count";
+   const plus = document.createElement("button");
+   plus.type = "button"; plus.className = "step-btn step-btn-plus"; plus.textContent = "＋";
+   minus.addEventListener("click", function(){
+    if(counts[it.id] > 0){ counts[it.id]--; clampOptions(); render(); }
+   });
+   plus.addEventListener("click", function(){
+    const cap = it.option ? Math.min(3, acTotal()) : 3;
+    if(counts[it.id] < cap){ counts[it.id]++; render(); }
+   });
+   st.appendChild(minus); st.appendChild(cnt); st.appendChild(plus);
+   row.appendChild(left); row.appendChild(st);
+   menuForm.appendChild(row);
+   stepEls[it.id] = {minus:minus, plus:plus, cnt:cnt, item:it};
+  });
+ });
+}
+function render(){
+ clampOptions();
+ ALL_ITEMS.forEach(function(it){
+  const el = stepEls[it.id];
+  if(!el){ return; }
+  el.cnt.textContent = counts[it.id] + "台";
+  el.minus.disabled = counts[it.id] <= 0;
+  const cap = it.option ? Math.min(3, acTotal()) : 3;
+  el.plus.disabled = counts[it.id] >= cap;
+ });
+ const r = calc();
+ const box = document.getElementById("discountBox");
+ box.innerHTML = "";
+ if(r.webDiscount > 0){
+  const d = document.createElement("div");
+  d.className = "discount-row";
+  d.innerHTML = "<span>Web予約限定割引（本体" + mainTotal() + "台×500円）</span><span>−" + yen(r.webDiscount) + "</span>";
+  box.appendChild(d);
+ }
+ if(r.setDiscount > 0){
+  const parts = [];
+  if(r.triple > 0){ parts.push("まるごと3点セット×" + r.triple); }
+  if(r.pair > 0){ parts.push("おまとめセット×" + r.pair); }
+  const d = document.createElement("div");
+  d.className = "discount-row";
+  d.innerHTML = "<span>セット割引（" + parts.join("・") + "）</span><span>−" + yen(r.setDiscount) + "</span>";
+  box.appendChild(d);
+ }
+ const label = yen(r.total) + (r.approx ? "〜" : "");
+ document.getElementById("totalAmount").textContent = label;
+ document.getElementById("footerAmount").textContent = label;
+}
+function showForm(presetId){
+ if(presetId){ counts[presetId] = 1; }
+ formCard.classList.remove("hidden");
+ footerBar.classList.remove("hidden");
+ render();
+ formCard.scrollIntoView({behavior:"smooth", block:"start"});
+}
+document.getElementById("footerBtn").addEventListener("click", function(){
+ document.getElementById("totalBox").scrollIntoView({behavior:"smooth", block:"center"});
+});
+function el(tag, cls, text){
+ const e = document.createElement(tag);
+ if(cls){ e.className = cls; }
+ if(text){ e.textContent = text; }
+ return e;
+}
+function fieldWrap(label, required){
+ const wrap = el("div", "field");
+ const lab = el("label", "field-label", label);
+ const badge = el("span", required ? "badge-req" : "tag-opt", required ? "必須" : "任意");
+ lab.appendChild(badge);
+ wrap.appendChild(lab);
+ return wrap;
+}
+function textField(parent, id, label, required, type, placeholder, autocomplete){
+ const wrap = fieldWrap(label, required);
+ const input = el("input", "input");
+ input.id = id; input.type = type || "text";
+ if(placeholder){ input.placeholder = placeholder; }
+ if(autocomplete){ input.autocomplete = autocomplete; }
+ wrap.appendChild(input);
+ parent.appendChild(wrap);
+ return input;
+}
+function pillField(parent, name, label, required, options){
+ const wrap = fieldWrap(label, required);
+ const group = el("div", "pill-group");
+ options.forEach(function(opt, i){
+  const input = el("input", "pill-input");
+  input.type = "radio"; input.name = name; input.id = name + "_" + i; input.value = opt;
+  const lab = el("label", "pill-label", opt);
+  lab.htmlFor = input.id;
+  group.appendChild(input); group.appendChild(lab);
+ });
+ wrap.appendChild(group);
+ parent.appendChild(wrap);
+}
+function radioVal(name){
+ const checked = document.querySelector("input[name='" + name + "']:checked");
+ return checked ? checked.value : "";
+}
+function dateStr(d){
+ const m = String(d.getMonth() + 1).padStart(2, "0");
+ const day = String(d.getDate()).padStart(2, "0");
+ return d.getFullYear() + "-" + m + "-" + day;
+}
+const prefInputs = [];
+function buildFields(){
+ const box = document.getElementById("formFields");
+ textField(box, "fName", "お名前", true, "text", "例）山田 太郎", "name");
+ textField(box, "fKana", "フリガナ", true, "text", "例）ヤマダ タロウ", "");
+ textField(box, "fTel", "電話番号", true, "tel", "例）090-1234-5678", "tel");
+ textField(box, "fMail", "メールアドレス", true, "email", "例）example@mail.com", "email");
+ const zip = textField(box, "fZip", "郵便番号", false, "text", "例）672-8013（住所が自動入力されます）", "postal-code");
+ const prefWrap = fieldWrap("都道府県", true);
+ const sel = el("select", "select");
+ sel.id = "fPref";
+ ["", "兵庫県", "大阪府", "愛知県", "福岡県", "その他"].forEach(function(v){
+  const o = el("option", "", v === "" ? "選択してください" : v);
+  o.value = v;
+  sel.appendChild(o);
+ });
+ prefWrap.appendChild(sel);
+ box.appendChild(prefWrap);
+ const addr = textField(box, "fAddr", "ご住所", true, "text", "市区町村・番地・建物名", "street-address");
+ zip.addEventListener("change", function(){
+  const code = zip.value.replace(/[^0-9]/g, "");
+  if(code.length !== 7){ return; }
+  fetch("https://zipcloud.ibsnet.co.jp/api/search?zipcode=" + code)
+   .then(function(res){ return res.json(); })
+   .then(function(data){
+    if(data && data.results && data.results[0]){
+     const r = data.results[0];
+     sel.value = ["兵庫県","大阪府","愛知県","福岡県"].indexOf(r.address1) >= 0 ? r.address1 : "その他";
+     addr.value = r.address2 + r.address3 + addr.value;
+    }
+   })
+   .catch(function(){});
+ });
+ const guide = el("p", "form-desc", "第3希望まで必ず入れてください。日程が決まりやすくなります。");
+ box.appendChild(guide);
+ const min = new Date(); min.setDate(min.getDate() + 3);
+ const max = new Date(); max.setDate(max.getDate() + 90);
+ for(let i = 1; i <= 3; i++){
+  const prefBox = el("div", "pref-box");
+  prefBox.appendChild(el("div", "pref-title", "第" + i + "希望"));
+  const wrap = fieldWrap("希望日", true);
+  const date = el("input", "input");
+  date.type = "date"; date.id = "fDate" + i;
+  date.min = dateStr(min); date.max = dateStr(max);
+  wrap.appendChild(date);
+  prefBox.appendChild(wrap);
+  pillField(prefBox, "time" + i, "時間帯", true, ["9時〜12時", "12時〜15時", "15時〜18時", "左記以外で相談したい"]);
+  box.appendChild(prefBox);
+  prefInputs.push({date:date, timeName:"time" + i});
+ }
+ pillField(box, "parking", "駐車場", true, ["あり", "なし"]);
+ pillField(box, "pet", "ペット", true, ["いない", "いる"]);
+ pillField(box, "payment", "お支払い方法", true, ["現金", "クレジットカード", "PayPay"]);
+ textField(box, "fModel", "メーカー名・型番", false, "text", "例）ダイキン AN40ZRS-W", "");
+ pillField(box, "source", "当店を知ったきっかけ", false, ["Googleで検索","Googleの広告","Yahoo!の広告","その他の広告","Googleマップ","AI検索","YouTube","Instagram","TikTok","X","Facebook","LINE","ご紹介","ポータルサイト","チラシ","車・看板を見て","その他"]);
+ pillField(box, "usage", "当店のご利用", false, ["初めて", "2回目以上"]);
+ textField(box, "fCode", "紹介コード・クーポンコード", false, "text", "", "");
+ const memoWrap = fieldWrap("汚れが気になるところ・ご質問", false);
+ const memo = el("textarea", "textarea");
+ memo.id = "fMemo";
+ memo.placeholder = "気になる汚れやご質問があればご記入ください";
+ memoWrap.appendChild(memo);
+ box.appendChild(memoWrap);
+ const agreeRow = el("label", "check-row");
+ const agree = el("input", "check-input");
+ agree.type = "checkbox"; agree.id = "fAgree";
+ agreeRow.appendChild(agree);
+ const agreeText = el("span", "", "利用規約・プライバシーポリシーに同意します");
+ const agreeBadge = el("span", "badge-req", "必須");
+ agreeText.appendChild(agreeBadge);
+ agreeRow.appendChild(agreeText);
+ box.appendChild(agreeRow);
+ const newsRow = el("label", "check-row");
+ const news = el("input", "check-input");
+ news.type = "checkbox"; news.id = "fNews";
+ newsRow.appendChild(news);
+ newsRow.appendChild(el("span", "", "お得なお知らせの配信を希望します"));
+ box.appendChild(newsRow);
+}
+function val(id){ return document.getElementById(id).value.trim(); }
+function collect(){
+ const prefs = prefInputs.map(function(p){
+  return {date:p.date.value, time:radioVal(p.timeName)};
+ });
+ const items = ALL_ITEMS.filter(function(it){ return counts[it.id] > 0; })
+  .map(function(it){ return {id:it.id, name:it.name, count:counts[it.id]}; });
+ const r = calc();
+ return {
+  items:items, total:r.total, approx:r.approx,
+  webDiscount:r.webDiscount, setDiscount:r.setDiscount,
+  name:val("fName"), kana:val("fKana"), tel:val("fTel"), mail:val("fMail"),
+  zip:val("fZip"), pref:val("fPref"), addr:val("fAddr"), prefs:prefs,
+  parking:radioVal("parking"), pet:radioVal("pet"), payment:radioVal("payment"),
+  model:val("fModel"), source:radioVal("source"), usage:radioVal("usage"),
+  code:val("fCode"), memo:val("fMemo"),
+  agree:document.getElementById("fAgree").checked,
+  news:document.getElementById("fNews").checked
+ };
+}
+function validate(d){
+ const errors = [];
+ if(mainTotal() === 0){ errors.push("メニューを1つ以上選んでください"); }
+ if(!d.name){ errors.push("お名前を入力してください"); }
+ if(!d.kana){ errors.push("フリガナを入力してください"); }
+ if(!/^[0-9+\-() ]{10,}$/.test(d.tel)){ errors.push("電話番号を正しく入力してください"); }
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.mail)){ errors.push("メールアドレスを正しく入力してください"); }
+ if(!d.pref){ errors.push("都道府県を選択してください"); }
+ if(!d.addr){ errors.push("ご住所を入力してください"); }
+ d.prefs.forEach(function(p, i){
+  if(!p.date){ errors.push("第" + (i + 1) + "希望の日付を入力してください"); }
+  if(!p.time){ errors.push("第" + (i + 1) + "希望の時間帯を選んでください"); }
+ });
+ if(!d.parking){ errors.push("駐車場の有無を選んでください"); }
+ if(!d.pet){ errors.push("ペットの有無を選んでください"); }
+ if(!d.payment){ errors.push("お支払い方法を選んでください"); }
+ if(!d.agree){ errors.push("利用規約・プライバシーポリシーへの同意が必要です"); }
+ return errors;
+}
+function summaryRow(box, key, value){
+ if(!value){ return; }
+ const row = el("div", "summary-row");
+ row.appendChild(el("div", "summary-key", key));
+ row.appendChild(el("div", "summary-val", value));
+ box.appendChild(row);
+}
+function showDone(d){
+ const box = document.getElementById("doneSummary");
+ box.innerHTML = "";
+ summaryRow(box, "メニュー", d.items.map(function(it){ return it.name + " ×" + it.count; }).join("、"));
+ summaryRow(box, "概算金額", yen(d.total) + (d.approx ? "〜" : "") + "（税込）");
+ summaryRow(box, "お名前", d.name + "（" + d.kana + "）");
+ summaryRow(box, "電話番号", d.tel);
+ summaryRow(box, "メール", d.mail);
+ summaryRow(box, "ご住所", (d.zip ? "〒" + d.zip + " " : "") + d.pref + d.addr);
+ d.prefs.forEach(function(p, i){
+  summaryRow(box, "第" + (i + 1) + "希望", p.date + " " + p.time);
+ });
+ summaryRow(box, "駐車場", d.parking);
+ summaryRow(box, "ペット", d.pet);
+ summaryRow(box, "お支払い", d.payment);
+ summaryRow(box, "メーカー・型番", d.model);
+ summaryRow(box, "きっかけ", d.source);
+ summaryRow(box, "ご利用", d.usage);
+ summaryRow(box, "コード", d.code);
+ summaryRow(box, "ご質問等", d.memo);
+ summaryRow(box, "お知らせ配信", d.news ? "希望する" : "希望しない");
+ formCard.classList.add("hidden");
+ const done = document.getElementById("doneCard");
+ done.classList.remove("hidden");
+ done.scrollIntoView({behavior:"smooth", block:"start"});
+}
+document.getElementById("reserveForm").addEventListener("submit", function(ev){
+ ev.preventDefault();
+ const d = collect();
+ const errors = validate(d);
+ const errorBox = document.getElementById("errorBox");
+ if(errors.length > 0){
+  errorBox.innerHTML = errors.map(function(e){ return "・" + e; }).join("<br>");
+  errorBox.classList.remove("hidden");
+  errorBox.scrollIntoView({behavior:"smooth", block:"center"});
+  return;
+ }
+ errorBox.classList.add("hidden");
+ if(SUBMIT_ENDPOINT){
+  fetch(SUBMIT_ENDPOINT, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(d)})
+   .then(function(){ showDone(d); })
+   .catch(function(){
+    errorBox.textContent = "送信に失敗しました。時間をおいて再度お試しください。";
+    errorBox.classList.remove("hidden");
+   });
+ } else {
+  showDone(d);
+ }
+});
+buildMenuForm();
+buildFields();
+render();
+startChat();
+</script>
+</body>
+</html>
