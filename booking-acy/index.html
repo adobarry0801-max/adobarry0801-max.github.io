@@ -40,6 +40,11 @@ body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
 .form-desc{margin:0 0 8px;font-size:14px;color:#43586b}
 .section-title{background:#123a63;color:#fff;font-weight:800;border-radius:10px;padding:10px 14px;margin:20px 0 10px;font-size:16px}
 .cat-title{font-weight:900;color:#123a63;margin:16px 0 4px;font-size:15px}
+.tab-bar{display:flex;gap:8px;margin:14px 0 6px}
+.tab-btn{flex:1;border:2px solid #123a63;background:#fff;color:#123a63;border-radius:12px;padding:11px 4px;font-size:15px;font-weight:800;cursor:pointer}
+.tab-btn-active{background:#123a63;color:#fff}
+.tab-badge{display:inline-block;background:#f07818;color:#fff;border-radius:999px;min-width:22px;padding:1px 6px;font-size:12px;font-weight:900;margin-left:5px;vertical-align:2px}
+.tab-note{font-size:13px;color:#5a6b7a;margin:4px 0 8px}
 .stepper-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #e3ebf2}
 .stepper-name{font-weight:700;font-size:15px}
 .stepper-price{color:#f07818;font-weight:800;font-size:14px}
@@ -113,7 +118,7 @@ body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
 <div class="total-amount" id="totalAmount">0円</div>
 <div class="total-note">出張費は無料です。駐車場代がかかる場合はお客様のご負担となります。汚れの程度による追加料金は基本ありません。「〜」のメニューは最低料金で計算した概算です。</div>
 </div>
-<details class="details-box">
+<details class="details-box" id="acDetails">
 <summary class="details-summary">対応できないエアコン（タップで開く）</summary>
 <p>メーカー・年式・型番によっては、分解クリーニングに対応できない場合があります。ご心配な方は、下の「メーカー名・型番」欄にメーカー名と型番をご記入ください。担当者が事前に確認してご連絡します。</p>
 </details>
@@ -287,47 +292,139 @@ const formCard = document.getElementById("formCard");
 const footerBar = document.getElementById("footerBar");
 const menuForm = document.getElementById("menuForm");
 const stepEls = {};
-function buildMenuForm(){
- MENUS.forEach(function(g){
-  const h = document.createElement("div");
-  h.className = "cat-title";
-  h.textContent = g.cat;
-  menuForm.appendChild(h);
-  g.items.forEach(function(it){
-   const row = document.createElement("div");
-   row.className = "stepper-row";
-   const left = document.createElement("div");
-   const nm = document.createElement("div");
-   nm.className = "stepper-name";
-   nm.textContent = it.name;
-   const pr = document.createElement("div");
-   pr.className = "stepper-price";
-   pr.textContent = it.priceLabel;
-   left.appendChild(nm); left.appendChild(pr);
-   const st = document.createElement("div");
-   st.className = "stepper";
-   const minus = document.createElement("button");
-   minus.type = "button"; minus.className = "step-btn"; minus.textContent = "−";
-   const cnt = document.createElement("div");
-   cnt.className = "step-count";
-   const plus = document.createElement("button");
-   plus.type = "button"; plus.className = "step-btn step-btn-plus"; plus.textContent = "＋";
-   minus.addEventListener("click", function(){
-    if(counts[it.id] > 0){ counts[it.id]--; clampOptions(); render(); }
-   });
-   plus.addEventListener("click", function(){
-    const cap = it.option ? Math.min(3, acTotal()) : 3;
-    if(counts[it.id] < cap){ counts[it.id]++; render(); }
-   });
-   st.appendChild(minus); st.appendChild(cnt); st.appendChild(plus);
-   row.appendChild(left); row.appendChild(st);
-   menuForm.appendChild(row);
-   stepEls[it.id] = {minus:minus, plus:plus, cnt:cnt, item:it};
+const TABS = [
+ {id:"ac", label:"❄️エアコン", groups:[
+  {title:null, itemIds:["acNormal","acAuto"]},
+  {title:"エアコンオプション", itemIds:["outdoor","coat","drain","high"]}
+ ]},
+ {id:"bath", label:"🛁浴室", groups:[
+  {title:null, itemIds:["bath","furogama"]}
+ ]},
+ {id:"house", label:"🏠ハウス", groups:[
+  {title:null, itemIds:["hood","kitchen","toilet","senmen"]}
+ ]}
+];
+const tabEls = {};
+let activeTab = "ac";
+function itemById(id){
+ let found = null;
+ ALL_ITEMS.forEach(function(it){ if(it.id === id){ found = it; } });
+ return found;
+}
+function tabOfItem(id){
+ let found = "ac";
+ TABS.forEach(function(tab){
+  tab.groups.forEach(function(g){
+   if(g.itemIds.indexOf(id) >= 0){ found = tab.id; }
   });
  });
+ return found;
+}
+function tabMainCount(tab){
+ let t = 0;
+ tab.groups.forEach(function(g){
+  g.itemIds.forEach(function(id){
+   const it = itemById(id);
+   if(it && it.main){ t += counts[id]; }
+  });
+ });
+ return t;
+}
+function switchTab(tabId){
+ activeTab = tabId;
+ TABS.forEach(function(tab){
+  const el = tabEls[tab.id];
+  if(!el){ return; }
+  if(tab.id === tabId){
+   el.btn.classList.add("tab-btn-active");
+   el.panel.classList.remove("hidden");
+  } else {
+   el.btn.classList.remove("tab-btn-active");
+   el.panel.classList.add("hidden");
+  }
+ });
+}
+function appendStepper(panel, it){
+ const row = document.createElement("div");
+ row.className = "stepper-row";
+ const left = document.createElement("div");
+ const nm = document.createElement("div");
+ nm.className = "stepper-name";
+ nm.textContent = it.name;
+ const pr = document.createElement("div");
+ pr.className = "stepper-price";
+ pr.textContent = it.priceLabel;
+ left.appendChild(nm); left.appendChild(pr);
+ const st = document.createElement("div");
+ st.className = "stepper";
+ const minus = document.createElement("button");
+ minus.type = "button"; minus.className = "step-btn"; minus.textContent = "−";
+ const cnt = document.createElement("div");
+ cnt.className = "step-count";
+ const plus = document.createElement("button");
+ plus.type = "button"; plus.className = "step-btn step-btn-plus"; plus.textContent = "＋";
+ minus.addEventListener("click", function(){
+  if(counts[it.id] > 0){ counts[it.id]--; clampOptions(); render(); }
+ });
+ plus.addEventListener("click", function(){
+  const cap = it.option ? Math.min(3, acTotal()) : 3;
+  if(counts[it.id] < cap){ counts[it.id]++; render(); }
+ });
+ st.appendChild(minus); st.appendChild(cnt); st.appendChild(plus);
+ row.appendChild(left); row.appendChild(st);
+ panel.appendChild(row);
+ stepEls[it.id] = {minus:minus, plus:plus, cnt:cnt, item:it};
+}
+function buildMenuForm(){
+ const bar = document.createElement("div");
+ bar.className = "tab-bar";
+ menuForm.appendChild(bar);
+ const note = document.createElement("p");
+ note.className = "tab-note";
+ note.textContent = "複数のメニューを組み合わせてご予約いただけます。合計金額はすべてのメニューの合算です。";
+ menuForm.appendChild(note);
+ TABS.forEach(function(tab){
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "tab-btn";
+  btn.textContent = tab.label;
+  const badge = document.createElement("span");
+  badge.className = "tab-badge hidden";
+  btn.appendChild(badge);
+  btn.addEventListener("click", function(){ switchTab(tab.id); });
+  bar.appendChild(btn);
+  const panel = document.createElement("div");
+  panel.className = "tab-panel";
+  tab.groups.forEach(function(g){
+   if(g.title){
+    const h = document.createElement("div");
+    h.className = "cat-title";
+    h.textContent = g.title;
+    panel.appendChild(h);
+   }
+   g.itemIds.forEach(function(id){
+    const it = itemById(id);
+    if(it){ appendStepper(panel, it); }
+   });
+  });
+  if(tab.id === "ac"){
+   panel.appendChild(document.getElementById("acDetails"));
+  }
+  menuForm.appendChild(panel);
+  tabEls[tab.id] = {btn:btn, badge:badge, panel:panel};
+ });
+ switchTab(activeTab);
 }
 function render(){
  clampOptions();
+ TABS.forEach(function(tab){
+  const el = tabEls[tab.id];
+  if(!el){ return; }
+  const n = tabMainCount(tab);
+  el.badge.textContent = n;
+  if(n > 0){ el.badge.classList.remove("hidden"); }
+  else { el.badge.classList.add("hidden"); }
+ });
  ALL_ITEMS.forEach(function(it){
   const el = stepEls[it.id];
   if(!el){ return; }
@@ -359,7 +456,7 @@ function render(){
  document.getElementById("footerAmount").textContent = label;
 }
 function showForm(presetId){
- if(presetId){ counts[presetId] = 1; }
+ if(presetId){ counts[presetId] = 1; switchTab(tabOfItem(presetId)); }
  formCard.classList.remove("hidden");
  footerBar.classList.remove("hidden");
  render();
